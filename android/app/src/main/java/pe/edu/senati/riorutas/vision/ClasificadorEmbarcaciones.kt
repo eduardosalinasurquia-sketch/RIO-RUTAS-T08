@@ -11,16 +11,21 @@ import java.nio.channels.FileChannel
 class ModeloAusente(mensaje: String, causa: Throwable? = null) : Exception(mensaje, causa)
 
 class ClasificadorEmbarcaciones(context: Context) {
+    private val clasesEsperadas = setOf("lancha", "rapido", "ferry", "otro")
     private val etiquetas: List<String>
     private val interprete: Interpreter
 
     init {
         try {
             etiquetas = context.assets.open("labels.txt").bufferedReader().use { lector ->
-                lector.readLines().filter { it.isNotBlank() }.map { it.substringAfter(' ') }
+                lector.readLines()
+                    .filter { it.isNotBlank() }
+                    .map { it.substringAfter(' ').trim() }
             }
-            if (etiquetas.isEmpty()) {
-                throw ModeloAusente("labels.txt no tiene clases. Vuelve a exportar el modelo Floating point.")
+            if (etiquetas.size != clasesEsperadas.size || etiquetas.toSet() != clasesEsperadas) {
+                throw ModeloAusente(
+                    "labels.txt debe contener exactamente: lancha, rapido, ferry y otro.",
+                )
             }
             interprete = Interpreter(cargarModelo(context))
         } catch (error: ModeloAusente) {

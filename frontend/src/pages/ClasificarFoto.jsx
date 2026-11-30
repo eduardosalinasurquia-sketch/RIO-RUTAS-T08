@@ -6,10 +6,11 @@ const API = (import.meta.env.VITE_ML_URL || "http://localhost:8000").replace(/\/
 
 const NOMBRES = {
   lancha: "Lancha",
-  rapido: "Rapido",
+  rapido: "Rápido",
   ferry: "Ferry",
   otro: "Otro",
 };
+const CLASES_ESPERADAS = Object.keys(NOMBRES);
 
 function etiquetaBonita(tipo) {
   return NOMBRES[tipo] || tipo;
@@ -39,13 +40,14 @@ export default function ClasificarFoto() {
       // solo muestro  5  recientes
       setHistorial(data.slice(0, 5));
     } catch (e) {
-      setError("API apagada? No cargue el historial.");
+      setError("No se pudo conectar con la API para cargar el historial.");
     }
   }
 
   //  modelo + historial al entrar
   useEffect(() => {
     let vivo = true;
+    let redCargada = null;
 
     async function iniciar() {
       try {
@@ -55,13 +57,19 @@ export default function ClasificarFoto() {
           throw new Error("falta metadata");
         }
         const meta = JSON.parse(metaTxt);
-        if (!meta.labels || meta.labels.length === 0) {
-          throw new Error("metadata sin labels");
+        if (
+          !Array.isArray(meta.labels) ||
+          meta.labels.length !== CLASES_ESPERADAS.length ||
+          !CLASES_ESPERADAS.every((clase) => meta.labels.includes(clase))
+        ) {
+          throw new Error("El modelo no contiene las cuatro clases esperadas");
         }
 
         const red = await tf.loadLayersModel(MODELO_URL + "model.json");
+        redCargada = red;
         if (!vivo) {
           red.dispose();
+          redCargada = null;
           return;
         }
         setModelo(red);
@@ -80,6 +88,7 @@ export default function ClasificarFoto() {
 
     return () => {
       vivo = false;
+      redCargada?.dispose();
     };
   }, []);
 
@@ -132,7 +141,7 @@ export default function ClasificarFoto() {
       }
 
       const tipo = labels[mejor];
-      if (!tipo) throw new Error("Clase rara del modelo");
+      if (!tipo) throw new Error("El modelo devolvió una clase desconocida");
 
       const item = {
         tipo: tipo,
@@ -148,11 +157,11 @@ export default function ClasificarFoto() {
         body: JSON.stringify(item),
       });
       if (!res.ok) {
-        throw new Error("No se guardo en el historial (HTTP " + res.status + ")");
+        throw new Error("No se guardó en el historial (HTTP " + res.status + ")");
       }
       await traerHistorial();
     } catch (e) {
-      setError(e.message || "Fallo al clasificar");
+      setError(e.message || "Falló la clasificación");
     }
 
     if (tensorSalida) tensorSalida.dispose();
@@ -165,7 +174,7 @@ export default function ClasificarFoto() {
     <section className="panel">
       <h1>Clasificar foto</h1>
       <p className="intro">
-        La clasificacion corre en tu navegador. Solo se guarda la clase y la confianza, no la imagen.
+        La clasificación ocurre en tu navegador. Solo se guarda la clase y la confianza, no la imagen.
       </p>
 
       <label className="archivo">
@@ -197,9 +206,9 @@ export default function ClasificarFoto() {
 
       {error && <p className="error">{error}</p>}
 
-      <h2>Ultimas clasificaciones</h2>
+      <h2>Últimas clasificaciones</h2>
       {historial.length === 0 ? (
-        <p>Aun no hay nada en el historial.</p>
+        <p>Aún no hay clasificaciones en el historial.</p>
       ) : (
         <ul className="historial">
           {historial.map((c) => (

@@ -35,7 +35,7 @@ La imagen nunca se sube a Django. El servidor recibe solo datos JSON. La estimac
 
 ### Dependencias del proyecto
 
-- Backend: Django 5.2, Django REST Framework, CORS Headers, TensorFlow, Keras, scikit-learn, NumPy, pandas y joblib. Las versiones están en `riorutas-ml/requirements.txt`.
+- Backend: Django 5.2, Django REST Framework, CORS Headers, Waitress, TensorFlow, Keras, scikit-learn, NumPy, pandas y joblib. Las versiones están en `riorutas-ml/requirements.txt`.
 - Frontend: React 19, React DOM 19, Vite 7 y TensorFlow.js 4.22. Las versiones están en `frontend/package.json`.
 - Android: Kotlin, ViewBinding, Coroutines, Retrofit y LiteRT 2.3.0. Las dependencias están en `android/app/build.gradle.kts`.
 
@@ -85,7 +85,7 @@ flowchart LR
 |---|---|
 | Datos | MySQL 8. Exportación con `ml/exportar.sql`. |
 | Entrenamiento | Google Colab, pandas, scikit-learn, TensorFlow y Keras. Cuaderno `ml/S05_T07_Entrenamiento_Equipo.ipynb`. |
-| API | Python 3.12, Django 5.2, Django REST Framework y django-cors-headers. |
+| API | Python 3.12, Django 5.2, Django REST Framework, django-cors-headers y Waitress para despliegue. |
 | Frontend | React 19 y Vite 7, en `http://localhost:5173`. TensorFlow.js clasifica la foto en el navegador. |
 | Móvil | Kotlin, ViewBinding, Coroutines, Retrofit y LiteRT `com.google.ai.edge.litert:litert:2.3.0`, en `android/`. |
 | Modelo de prueba | TensorFlow 2.21.0, Keras 3.15.1, scikit-learn 1.9.1, NumPy 2.5.5, pandas 3.1.1 y joblib 1.6.0. El clasificador de fotos lo entrena el equipo en Teachable Machine. |
@@ -123,6 +123,56 @@ Abre `http://localhost:5173`. Por defecto el frontend consulta `http://localhost
 Set-Location .\frontend
 npm run build
 ```
+
+## Despliegue para programadores
+
+### API Django
+
+En un servidor define las variables de entorno antes de iniciar la API. No uses la clave de desarrollo ni `runserver` en producción.
+
+```powershell
+$env:DJANGO_SECRET_KEY = "una-clave-larga-y-privada"
+$env:DJANGO_DEBUG = "0"
+$env:DJANGO_ALLOWED_HOSTS = "api.ejemplo.com"
+$env:CORS_ALLOWED_ORIGINS = "https://app.ejemplo.com"
+
+.\.venv\Scripts\python.exe .\riorutas-ml\manage.py migrate
+.\.venv\Scripts\python.exe .\riorutas-ml\manage.py collectstatic --noinput
+.\.venv\Scripts\waitress-serve.exe --chdir=riorutas-ml --listen=0.0.0.0:8000 config.wsgi:application
+```
+
+Coloca un proxy HTTPS, como Nginx, Caddy o el servicio de alojamiento elegido, delante de Waitress. La carpeta `riorutas-ml/staticfiles/` contiene los archivos generados por `collectstatic`.
+
+### Frontend React
+
+Crea `frontend/.env.production` con la URL HTTPS pública de la API:
+
+```dotenv
+VITE_ML_URL=https://api.ejemplo.com
+```
+
+Genera los archivos estáticos:
+
+```powershell
+Set-Location .\frontend
+npm ci
+npm run build
+```
+
+Publica el contenido de `frontend/dist/` en un hosting estático. El servidor debe redirigir las rutas `/estimar` y `/clasificar` hacia `index.html`, porque la navegación se resuelve en el cliente.
+
+### Android
+
+Antes de generar una versión para un celular físico, cambia `ApiRioRutas.BASE_URL` por la URL HTTPS de la API. `android:usesCleartextTraffic="true"` existe únicamente para el servidor HTTP local y debe quitarse en producción.
+
+Para comprobar el APK de depuración:
+
+```powershell
+Set-Location .\android
+.\gradlew.bat :app:assembleDebug
+```
+
+El APK queda en `android/app/build/outputs/apk/debug/app-debug.apk`.
 
 ### Volver a entrenar con datos reales
 
@@ -345,7 +395,24 @@ Set-Location .\android
 .\gradlew.bat :app:assembleDebug
 ```
 
-### Resultados del clasificador
+### Estado y resultados del clasificador
+
+#### Estado de entrega T08
+
+- [x] App Django `vision`, migración, administración y validación de confianza.
+- [x] Endpoints `GET` y `POST /api/clasificaciones/`.
+- [x] Clasificación local y registro del resultado en React.
+- [x] Clasificación local y registro del resultado en Android.
+- [x] Normalización `[-1, 1]` y recorte cuadrado central en ambos clientes.
+- [x] Declaración de uso de IA en el README.
+- [ ] Modelo TensorFlow.js exportado desde Teachable Machine.
+- [ ] Modelo LiteRT/TensorFlow Lite Floating point y `labels.txt`.
+- [ ] Capturas de precisión por clase y matriz de confusión.
+- [ ] Tabla completada con las 40 fotos reservadas.
+- [ ] Enlace al proyecto guardado en Drive.
+- [ ] Video de evidencia de máximo 3 minutos.
+
+Los elementos pendientes requieren las fotos propias y el entrenamiento real del equipo. No deben reemplazarse por resultados inventados ni por imágenes generadas con IA.
 
 Cifras pendientes. Se completan con el modelo entrenado por el equipo, no con un modelo de prueba.
 
@@ -380,6 +447,12 @@ Cuarenta fotos apartadas, diez por clase, que no entraron a Teachable Machine.
 ### Video de evidencia
 
 Máximo 3 minutos, con el nombre `S05_T08_Video_<Apellidos>.mp4`. En este orden: la matriz de confusión en Teachable Machine, la web clasificando una foto que el modelo no vio, el celular o el emulador clasificando otra, y las dos filas en el historial con origen `web` y `android`.
+
+Cuando esté publicado, agrega su enlace aquí:
+
+```markdown
+[Ver video de evidencia](URL_DEL_VIDEO)
+```
 
 Para la sustentación: por qué la foto nunca se envía al servidor, qué clase confunde más el modelo y por qué, y qué pasa en Android si no se normaliza la imagen a [-1, 1].
 
