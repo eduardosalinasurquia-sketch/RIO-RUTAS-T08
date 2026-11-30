@@ -158,6 +158,64 @@ button:disabled {
   margin-bottom: 12px;
 }
 
+.estado-modelo {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  align-items: start;
+  margin-top: 18px;
+  padding: 14px 16px;
+  border: 1px solid;
+  border-radius: 12px;
+}
+
+.estado-modelo strong {
+  display: block;
+  margin-bottom: 3px;
+}
+
+.estado-modelo p {
+  margin: 0;
+}
+
+.estado-modelo code {
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+
+.estado-indicador {
+  width: 11px;
+  height: 11px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 4px rgb(255 255 255 / 65%);
+}
+
+.estado-cargando {
+  color: #325c75;
+  background: #edf5fa;
+  border-color: #bdd4e1;
+}
+
+.estado-listo {
+  color: #1b574a;
+  background: #e3efe6;
+  border-color: #b8d2bd;
+}
+
+.estado-ausente {
+  color: #6a4a13;
+  background: #fff4d8;
+  border-color: #e7ca81;
+}
+
+.estado-invalido {
+  color: #7a2a22;
+  background: #f8e8e6;
+  border-color: #e5b9b4;
+}
+
 .foto {
   display: block;
   width: min(100%, 300px);

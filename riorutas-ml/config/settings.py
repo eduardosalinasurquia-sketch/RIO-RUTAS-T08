@@ -4,7 +4,9 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", "riorutas-local-development")
-DEBUG = os.getenv("DJANGO_DEBUG") == "1"
+# El comando local documentado en el README debe mostrar también los recursos
+# estáticos de Django REST Framework. En producción se define DJANGO_DEBUG=0.
+DEBUG = os.getenv("DJANGO_DEBUG", "1") == "1"
 # 10.0.2.2 es la PC vista desde el emulador de Android.
 ALLOWED_HOSTS = os.getenv("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1,10.0.2.2").split(",")
 ROOT_URLCONF = "config.urls"
@@ -52,7 +54,7 @@ DATABASES = {
     }
 }
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
-STATIC_URL = "static/"
+STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 # El navegador de Vite llama a la API desde otro puerto. La app Android no usa CORS.
 CORS_ALLOWED_ORIGINS = os.getenv(

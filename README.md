@@ -104,7 +104,7 @@ python .\riorutas-ml\manage.py migrate
 python .\riorutas-ml\manage.py runserver 8000
 ```
 
-La API queda en `http://localhost:8000`. La primera predicción tarda unos segundos: ahí se carga el modelo. Las siguientes usan la caché.
+La API queda en `http://localhost:8000`. El entorno local activa `DEBUG` de forma predeterminada para servir los estilos de Django REST Framework. En producción es obligatorio definir `DJANGO_DEBUG=0`. La primera predicción tarda unos segundos: ahí se carga el modelo. Las siguientes usan la caché.
 
 ### Terminal 2: frontend
 

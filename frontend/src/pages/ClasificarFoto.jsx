@@ -24,6 +24,7 @@ export default function ClasificarFoto() {
   const [historial, setHistorial] = useState([]);
   const [error, setError] = useState("");
   const [msgModelo, setMsgModelo] = useState("");
+  const [estadoModelo, setEstadoModelo] = useState("cargando");
   const [trabajando, setTrabajando] = useState(false);
 
   const imgRef = useRef(null);
@@ -54,7 +55,7 @@ export default function ClasificarFoto() {
         const metaRes = await fetch(MODELO_URL + "metadata.json");
         const metaTxt = await metaRes.text();
         if (!metaRes.ok || metaTxt.trim().startsWith("<")) {
-          throw new Error("falta metadata");
+          throw new Error("No se encontró metadata.json.");
         }
         const meta = JSON.parse(metaTxt);
         if (
@@ -74,11 +75,12 @@ export default function ClasificarFoto() {
         }
         setModelo(red);
         setLabels(meta.labels);
+        setEstadoModelo("listo");
       } catch (e) {
         if (vivo) {
-          setMsgModelo(
-            "Falta el modelo. Copia model.json, metadata.json y weights.bin en frontend/public/modelo-embarcaciones/"
-          );
+          const detalle = e instanceof Error ? e.message : "No se pudo cargar el modelo.";
+          setEstadoModelo(detalle.includes("No se encontró") ? "ausente" : "invalido");
+          setMsgModelo(detalle);
         }
       }
     }
@@ -179,11 +181,39 @@ export default function ClasificarFoto() {
 
       <label className="archivo">
         Elegir foto
-        <input type="file" accept="image/*" disabled={!listo} onChange={onElegirFoto} />
+        <input
+          type="file"
+          accept="image/*"
+          disabled={!listo}
+          aria-describedby={!listo ? "estado-modelo" : undefined}
+          onChange={onElegirFoto}
+        />
       </label>
 
-      {!listo && !msgModelo && <p>Cargando modelo...</p>}
-      {msgModelo && <p className="error">{msgModelo}</p>}
+      <div
+        id="estado-modelo"
+        className={`estado-modelo estado-${estadoModelo}`}
+        role={estadoModelo === "invalido" ? "alert" : "status"}
+      >
+        <span className="estado-indicador" aria-hidden="true" />
+        <div>
+          <strong>
+            {estadoModelo === "cargando" && "Cargando clasificador"}
+            {estadoModelo === "listo" && "Clasificador listo"}
+            {estadoModelo === "ausente" && "Modelo pendiente de instalación"}
+            {estadoModelo === "invalido" && "No se pudo cargar el modelo"}
+          </strong>
+          {estadoModelo === "cargando" && <p>Estamos preparando TensorFlow.js.</p>}
+          {estadoModelo === "listo" && <p>Selecciona una foto para clasificarla.</p>}
+          {estadoModelo === "ausente" && (
+            <p>
+              Copia <code>model.json</code>, <code>metadata.json</code> y <code>weights.bin</code> en
+              <code> frontend/public/modelo-embarcaciones/</code>.
+            </p>
+          )}
+          {estadoModelo === "invalido" && <p>{msgModelo}</p>}
+        </div>
+      </div>
 
       {preview && (
         <img
