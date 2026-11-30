@@ -10,4 +10,6 @@
     <string name="historial_vacio">Aún no hay clasificaciones.</string>
     <string name="foto_invalida">No se pudo leer esa foto.</string>
     <string name="clasificando">Clasificando…</string>
+    <string name="seccion_clasificar">Clasificar foto</string>
+    <string name="vision_inteligente">VISIÓN INTELIGENTE</string>
 </resources>

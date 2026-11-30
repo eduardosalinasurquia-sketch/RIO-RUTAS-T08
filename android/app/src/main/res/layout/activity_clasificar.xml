@@ -1,25 +1,86 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_amazonia"
-    android:fillViewport="true">
+    android:orientation="vertical">
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_margin="16dp"
-        android:background="@drawable/bg_glass_panel"
-        android:elevation="12dp"
-        android:orientation="vertical"
-        android:padding="24dp">
+        android:layout_height="76dp"
+        android:background="@drawable/bg_header_glass"
+        android:elevation="10dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingTop="10dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="10dp">
+
+        <FrameLayout
+            android:layout_width="46dp"
+            android:layout_height="46dp"
+            android:background="@drawable/bg_logo_glass"
+            android:elevation="5dp"
+            android:padding="8dp">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_rio_logo" />
+        </FrameLayout>
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="11dp"
+            android:layout_weight="1"
+            android:text="@string/app_name"
+            android:textColor="#FFFFFF"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_nav_active"
+            android:gravity="center"
+            android:paddingStart="13dp"
+            android:paddingEnd="13dp"
+            android:text="@string/seccion_clasificar"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:paddingBottom="18dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_marginTop="22dp"
+            android:layout_marginEnd="14dp"
+            android:layout_marginBottom="18dp"
+            android:background="@drawable/bg_glass_panel"
+            android:elevation="12dp"
+            android:orientation="vertical"
+            android:padding="24dp">
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:letterSpacing="0.08"
-            android:text="@string/etiqueta"
+            android:letterSpacing="0.12"
+            android:text="@string/vision_inteligente"
             android:textColor="#0B6754"
+            android:textSize="12sp"
             android:textStyle="bold" />
 
         <TextView
@@ -28,7 +89,7 @@
             android:layout_marginTop="8dp"
             android:text="@string/titulo"
             android:textColor="#052D28"
-            android:textSize="28sp"
+            android:textSize="30sp"
             android:textStyle="bold" />
 
         <TextView
@@ -37,14 +98,16 @@
             android:layout_marginTop="8dp"
             android:text="@string/introduccion"
             android:textColor="#456B63"
-            android:textSize="16sp" />
+            android:textSize="16sp"
+            android:lineSpacingExtra="3dp" />
 
         <ImageView
             android:id="@+id/imgFoto"
             android:layout_width="match_parent"
             android:layout_height="240dp"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="24dp"
             android:background="@drawable/bg_glass_media"
+            android:clipToOutline="true"
             android:contentDescription="@string/foto_a_clasificar"
             android:scaleType="centerCrop" />
 
@@ -55,6 +118,7 @@
             android:layout_marginTop="16dp"
             android:background="@drawable/bg_button_selva"
             android:backgroundTint="@null"
+            android:elevation="6dp"
             android:minHeight="52dp"
             android:textColor="#FFFFFF"
             android:textStyle="bold"
@@ -65,16 +129,25 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
+            android:background="@drawable/bg_status_glass"
+            android:padding="16dp"
             android:textColor="#052D28"
-            android:textSize="22sp"
+            android:textSize="18sp"
             android:textStyle="bold" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="28dp"
+            android:background="#26075044" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="28dp"
+            android:layout_marginTop="24dp"
             android:text="@string/ultimas"
-            android:textColor="#0B6754"
+            android:textColor="#052D28"
+            android:textSize="20sp"
             android:textStyle="bold" />
 
         <TextView
@@ -82,9 +155,12 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
+            android:background="@drawable/bg_history_glass"
             android:lineSpacingExtra="4dp"
+            android:padding="14dp"
             android:text="@string/historial_vacio"
             android:textColor="#0A302C"
             android:textSize="16sp" />
+        </LinearLayout>
+    </ScrollView>
     </LinearLayout>
-</ScrollView>
