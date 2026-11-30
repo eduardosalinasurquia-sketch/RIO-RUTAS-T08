@@ -1,0 +1,17 @@
+{% extends "rest_framework/base.html" %}
+{% load static %}
+
+{% block title %}{% if name %}{{ name }} - {% endif %}RioRutas API{% endblock %}
+
+{% block style %}
+  {{ block.super }}
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" type="text/css" href="{% static 'riorutas/css/api.css' %}" />
+{% endblock %}
+
+{% block branding %}
+  <a class="navbar-brand riorutas-brand" rel="nofollow" href="/api/rutas/">
+    <span class="riorutas-mark" aria-hidden="true">R</span>
+    <span><strong>RioRutas</strong><small>API amazónica</small></span>
+  </a>
+{% endblock %}

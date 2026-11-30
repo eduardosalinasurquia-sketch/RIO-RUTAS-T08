@@ -2,12 +2,15 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F3F1E8"
+    android:background="@drawable/bg_amazonia"
     android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_margin="16dp"
+        android:background="@drawable/bg_glass_panel"
+        android:elevation="12dp"
         android:orientation="vertical"
         android:padding="24dp">
 
@@ -16,7 +19,7 @@
             android:layout_height="wrap_content"
             android:letterSpacing="0.08"
             android:text="@string/etiqueta"
-            android:textColor="#287D68"
+            android:textColor="#0B6754"
             android:textStyle="bold" />
 
         <TextView
@@ -24,7 +27,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:text="@string/titulo"
-            android:textColor="#173D3A"
+            android:textColor="#052D28"
             android:textSize="28sp"
             android:textStyle="bold" />
 
@@ -33,7 +36,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:text="@string/introduccion"
-            android:textColor="#5B7068"
+            android:textColor="#456B63"
             android:textSize="16sp" />
 
         <ImageView
@@ -41,7 +44,7 @@
             android:layout_width="match_parent"
             android:layout_height="240dp"
             android:layout_marginTop="20dp"
-            android:background="#E7EFEA"
+            android:background="@drawable/bg_glass_media"
             android:contentDescription="@string/foto_a_clasificar"
             android:scaleType="centerCrop" />
 
@@ -50,6 +53,11 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
+            android:background="@drawable/bg_button_selva"
+            android:backgroundTint="@null"
+            android:minHeight="52dp"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
             android:text="@string/elegir_foto" />
 
         <TextView
@@ -57,7 +65,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:textColor="#173D3A"
+            android:textColor="#052D28"
             android:textSize="22sp"
             android:textStyle="bold" />
 
@@ -66,7 +74,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="28dp"
             android:text="@string/ultimas"
-            android:textColor="#287D68"
+            android:textColor="#0B6754"
             android:textStyle="bold" />
 
         <TextView
@@ -76,7 +84,7 @@
             android:layout_marginTop="8dp"
             android:lineSpacingExtra="4dp"
             android:text="@string/historial_vacio"
-            android:textColor="#183C3B"
+            android:textColor="#0A302C"
             android:textSize="16sp" />
     </LinearLayout>
 </ScrollView>

@@ -123,13 +123,14 @@ export default function EstimarTiempo() {
   }
 
   return (
-    <section className="panel">
+    <section className="panel panel-estimar">
+      <span className="eyebrow">Navega la Amazonía</span>
       <h1>Estimar tiempo de viaje</h1>
       <p className="intro">
         Elige origen, destino y datos del viaje. La API te devuelve una estimacion en horas.
       </p>
 
-      <form onSubmit={onSubmit}>
+      <form className="form-grid" onSubmit={onSubmit}>
         <label>
           Origen
           <select value={origen} onChange={onCambiarOrigen} required disabled={cargandoRutas}>

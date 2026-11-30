@@ -173,7 +173,8 @@ export default function ClasificarFoto() {
   const listo = modelo && labels.length > 0;
 
   return (
-    <section className="panel">
+    <section className="panel panel-clasificar">
+      <span className="eyebrow">Visión inteligente</span>
       <h1>Clasificar foto</h1>
       <p className="intro">
         La clasificación ocurre en tu navegador. Solo se guarda la clase y la confianza, no la imagen.
@@ -236,7 +237,7 @@ export default function ClasificarFoto() {
 
       {error && <p className="error">{error}</p>}
 
-      <h2>Últimas clasificaciones</h2>
+      <h2 className="section-title">Últimas clasificaciones</h2>
       {historial.length === 0 ? (
         <p>Aún no hay clasificaciones en el historial.</p>
       ) : (
